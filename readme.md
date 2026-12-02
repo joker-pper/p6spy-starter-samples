@@ -1,7 +1,15 @@
 # p6spy-starter-samples
 
-    p6spy starter samples.
+    p6spy starter 所对应的示例，main分支同4.x分支，2.x分支对应的为springboot2系列，3.x分支对应的为springboot3系列，4.x分支对应的为springboot4系列.
     
+## p6spy-starter使用说明
+
+详见：
+
+https://github.com/joker-pper/p6spy-starter
+
+https://gitee.com/joker-pper/p6spy-starter
+
     
 ## spring-data-jpa-sample
 

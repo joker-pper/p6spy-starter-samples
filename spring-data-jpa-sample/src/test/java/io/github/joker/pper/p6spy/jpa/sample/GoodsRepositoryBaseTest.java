@@ -2,17 +2,17 @@ package io.github.joker.pper.p6spy.jpa.sample;
 
 import io.github.joker.pper.p6spy.jpa.sample.entity.Goods;
 import io.github.joker.pper.p6spy.jpa.sample.repository.GoodsRepository;
-import org.junit.Ignore;
-import org.junit.Test;
+import jakarta.annotation.Resource;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.springframework.test.context.junit4.AbstractTransactionalJUnit4SpringContextTests;
 
-import javax.annotation.Resource;
 import java.util.List;
 
 /**
  * 测试基类
  */
-@Ignore
+@Disabled
 public class GoodsRepositoryBaseTest extends AbstractTransactionalJUnit4SpringContextTests {
 
     @Resource

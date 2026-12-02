@@ -1,20 +1,32 @@
 spring:
 
   jpa:
-    database: MYSQL
+    # HibernateJpaAutoConfiguration 、 JpaProperties
+    #database: MYSQL
     hibernate:
+      # 生产时使用none，即Hibernate完全不碰表结构，不校验、不新增、不修改
       ddl-auto: update
-    show-sql: true
-    database-platform: org.hibernate.dialect.MySQL5InnoDBDialect
-    #database-platform: org.hibernate.dialect.MySQL8Dialect  #mysql8
+      naming:
+        # 自定义物理命名策略 （使用6.x版本的代码，避免开启globally_quoted_identifiers时导致使用@Table注解未指定值的表名转换失败）
+        physical-strategy: io.github.joker.pper.p6spy.jpa.sample.fix.CamelCaseToUnderscoresNamingStrategyFrom6_x
+
+    show-sql: true # 生产使用false，关闭SQL打印，避免日志泄露、IO开销
+    # Hibernate7 会自动从 JDBC 连接识别 MySQL，自动选方言，不需要 database-platform
+    #database-platform: org.hibernate.dialect.MySQLDialect
     open-in-view: false
     properties:
       hibernate:
         format_sql: true
-        #dialect: org.hibernate.dialect.MySQL5InnoDBDialect
+        #dialect: org.hibernate.dialect.MySQLDialect
+        # 开启后会给所有表名、列名等数据库标识符加上引号，避免它们与数据库保留字冲突
+        globally_quoted_identifiers: true
 
   datasource:
     url: jdbc:mysql://localhost:3306/db0?serverTimezone=GMT%2B8&allowPublicKeyRetrieval=true&useUnicode=true&characterEncoding=UTF-8&useSSL=false
     username: root
-    password: 123456
+    password: 12345678
     driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-test-query: SELECT 1
