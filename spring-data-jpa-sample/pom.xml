@@ -5,7 +5,7 @@
     <parent>
         <artifactId>p6spy-starter-samples</artifactId>
         <groupId>io.github.joker-pper</groupId>
-        <version>1.0.0</version>
+        <version>2.0.0</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
@@ -44,7 +44,6 @@
             <groupId>io.github.joker-pper</groupId>
             <artifactId>p6spy-starter</artifactId>
         </dependency>
-
 
         <dependency>
             <groupId>org.projectlombok</groupId>
